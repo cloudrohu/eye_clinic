@@ -1,0 +1,77 @@
+{% block body %}
+{% load static %}
+
+{% for rs in header %}
+
+
+<!-- Google Map -->
+     <section id="map" class="w-full">
+        <div class="w-full h-[600px]">
+          {{ rs.location|safe }}
+        </div>
+      </section>
+
+<!-- ===== FOOTER START ===== -->
+<footer class="bg-gray-900 text-gray-300 pt-16 pb-8">
+  <div class="container mx-auto px-6 md:px-12 lg:px-20">
+
+    <!-- Grid -->
+    <div class="grid gap-10 md:grid-cols-3">
+
+      <!-- Logo + About -->
+      <div>
+        <a href="#" class="flex items-center gap-3 mb-6">
+          <!-- Logo Icon -->
+        <img src="{{rs.logo.url}}" style="height: 70px;" alt="" class="">
+        </a>
+        <p class="text-gray-400">
+          {{rs.title}}
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h3 class="text-white text-lg font-semibold mb-6">Quick Links</h3>
+        <ul class="space-y-3">
+          <li><a href="#about" class="hover:text-indigo-400">About Us</a></li>
+          <li><a href="#about-doctor" class="hover:text-indigo-400">about-doctor</a></li>
+          <li><a href="#services" class="hover:text-indigo-400">Services</a></li>
+          <li><a href="#gallery" class="hover:text-indigo-400">Gallery</a></li>
+          <li><a href="#contact" class="hover:text-indigo-400">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact Info -->
+      <div>
+        <h3 class="text-white text-lg font-semibold mb-6">Contact Info</h3>
+        <ul class="space-y-4">
+          <li class="flex items-start gap-3">
+            <i class="fa-solid fa-phone text-indigo-400 mt-1"></i>
+            <a href="tel:+91{{rs.cuntact_no}}" class="hover:text-indigo-400">+91 {{rs.cuntact_no}}</a>
+          </li>
+          <li class="flex items-start gap-3">
+            <i class="fa-solid fa-envelope text-indigo-400 mt-1"></i>
+            {% for rs in doctor %}
+            <a href="mailto:{{rs.email}}" class="hover:text-indigo-400">i{{rs.email}}</a>
+           {% endfor %}
+          </li>
+          <li class="flex items-start gap-3">
+            <i class="fa-solid fa-location-dot text-indigo-400 mt-1"></i>
+            <span>{{rs.site_address}}</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="mt-12 border-t border-gray-700 pt-6 text-center text-gray-400 text-sm">
+      © <span id="year"></span> {{rs.title}}. All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+
+<!-- ===== FOOTER END ===== -->
+
+{% endfor %}
+  {% endblock %}

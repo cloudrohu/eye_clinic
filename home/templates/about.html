@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block body %}
+
+<!-- ===== HERO SECTION START ===== -->
+  <section class="relative bg-cover bg-center h-[70vh]" 
+           style="background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80');">
+    <div class="absolute inset-0 bg-black/60"></div>
+    <div class="relative z-10 flex flex-col justify-center items-center text-center h-full px-6">
+      <h1 class="text-5xl md:text-6xl font-extrabold text-white">About <span class="text-indigo-400">Us</span></h1>
+      <p class="mt-4 text-lg md:text-xl text-gray-200 max-w-2xl">
+        Learn more about who we are, what we do, and why clients trust us.
+      </p>
+    </div>
+  </section>
+  <!-- ===== HERO SECTION END ===== -->
+
+
+<!-- ABOUT START HERE -->
+ {% for rs in about_us %}
+<section id="about" class="relative py-20 bg-gray-50">
+    <div class="container mx-auto px-6 lg:px-16 grid lg:grid-cols-2 gap-12 items-center">
+      
+      <!-- Left Image -->
+      <div class="relative">
+        {% for rs in welcome %}
+        <img src="{{rs.web_image.url}}" alt="About Us" class="rounded-2xl shadow-lg h-[480px] w-full object-cover">
+        {% endfor %}
+             <div class="absolute -bottom-6 -left-6 bg-indigo-600 text-white p-6 rounded-xl shadow-xl">
+        </div>
+      </div>
+
+      <!-- Right Content -->
+      <div>
+        <h2 class="text-4xl font-extrabold text-gray-900 mb-6">
+          About <span class="text-indigo-600">Our Company</span>
+        </h2>
+        <p class="text-lg text-gray-700 mb-6 leading-relaxed">
+          {{rs.details}}
+        </p>
+
+
+        <!-- CTA Button -->
+        <a href="{% url "contact" %}">
+          <button class="bg-indigo-600 px-6 py-3 rounded-lg text-white shadow-lg hover:shadow-2xl hover:opacity-80 transition">
+            Contact Us
+          </button>
+        </a>
+      </div>
+    </div>
+  </section>
+{% endfor %}  
+<!-- ABOUT END HERE -->
+
+
+
+  <!-- ===== MISSION SECTION START ===== -->
+  <section class="py-20 bg-white">
+    <div class="container mx-auto px-6 lg:px-16 text-center">
+      <h2 class="text-4xl font-extrabold text-gray-900 mb-6">Our <span class="text-indigo-600">Mission</span></h2>
+        {% for rs in about_us %}
+      <p class="text-lg text-gray-700 max-w-3xl mx-auto leading-relaxed">
+        {{rs.mission}}
+      </p>
+        {% endfor %}
+
+    </div>
+  </section>
+  <!-- ===== MISSION SECTION END ===== -->
+
+
+  <!-- ===== VISION SECTION START ===== -->
+  <section class="py-20 bg-gray-100">
+    <div class="container mx-auto px-6 lg:px-16 text-center">
+      <h2 class="text-4xl font-extrabold text-gray-900 mb-6">Our <span class="text-indigo-600">Vision</span></h2>
+        {% for rs in about_us %}
+      <p class="text-lg text-gray-700 max-w-3xl mx-auto leading-relaxed">
+        {{rs.vision}}
+        {% endfor %}
+      </p>
+    </div>
+  </section>
+  <!-- ===== VISION SECTION END ===== -->
+{% endblock body %}
